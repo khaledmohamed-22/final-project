@@ -5,12 +5,14 @@
       class="brand-link d-flex align-items-center mb-4 text-decoration-none"
     >
       <div class="logo-container me-3">
-        <img src="your-logo.png" alt="Logo" class="logo-img" />
+        <img
+          src="../assets/photo_2025-12-10_12-11-53.jpg"
+          alt="Miss Chef Logo"
+          class="logo-img"
+        />
       </div>
-      <span class="brand-title">Miss Chief</span>
+      <span class="brand-title">Miss Chef</span>
     </a>
-
-    <div class="sidebar-divider mb-4"></div>
 
     <ul class="nav flex-column mb-auto scroll-area">
       <li class="nav-item mb-2">
@@ -23,17 +25,29 @@
       <li class="nav-item mb-2">
         <router-link to="/availability" class="nav-link custom-link">
           <i class="bi bi-calendar-check icon"></i>
-          <span class="link-text">Availability Zone</span>
+          <span class="link-text">Availability</span>
         </router-link>
       </li>
 
       <li class="nav-item mb-2">
-        <a href="#" class="nav-link custom-link">
-          <i class="bi bi-grid icon"></i>
-          <span class="link-text">Menu</span>
-        </a>
+        <router-link to="/Categories" class="nav-link custom-link">
+          <i class="bi bi-tags icon"></i>
+          <span class="link-text">Categories</span>
+        </router-link>
       </li>
 
+      <li class="nav-item mb-2">
+        <router-link to="/Subcategories" class="nav-link custom-link">
+          <i class="bi bi-tags icon"></i>
+          <span class="link-text">Subcategories</span>
+        </router-link>
+      </li>
+      <li class="nav-item mb-2">
+        <router-link to="/Activate" class="nav-link custom-link">
+          <i class="bi bi-tags icon"></i>
+          <span class="link-text">ActivateChiefs</span>
+        </router-link>
+      </li>
       <li class="nav-item mb-2">
         <a href="#" class="nav-link custom-link">
           <i class="bi bi-bag icon"></i>
@@ -61,16 +75,15 @@
           <span class="link-text">Delivery</span>
         </a>
       </li>
+    </ul>
 
-      <li class="mt-auto"></li>
-
+    <ul class="nav flex-column mt-3">
       <li class="nav-item mb-2">
         <a href="#" class="nav-link custom-link">
           <i class="bi bi-bell icon"></i>
-          <span class="link-text">Notifications</span>
+          <span class="link-text">Alerts</span>
         </a>
       </li>
-
       <li class="nav-item mb-2">
         <a href="#" class="nav-link custom-link">
           <i class="bi bi-gear icon"></i>
@@ -79,13 +92,18 @@
       </li>
     </ul>
 
-    <div class="user-profile mt-3 pt-3 border-top border-secondary">
-      <div class="d-flex align-items-center">
-        <div class="profile-pic me-2"></div>
-        <div class="d-flex flex-column">
-          <span class="text-white text-sm fw-bold">Admin User</span>
-          <span class="text-muted text-xs">View Profile</span>
+    <div class="user-profile mt-3">
+      <div class="d-flex align-items-center p-2 profile-card">
+        <div class="profile-pic me-2">
+          <span>A</span>
         </div>
+        <div class="d-flex flex-column profile-info">
+          <span class="user-name">Admin User</span>
+          <span class="user-role">Manager</span>
+        </div>
+        <i
+          class="bi bi-three-dots-vertical ms-auto text-muted options-icon"
+        ></i>
       </div>
     </div>
   </div>
@@ -98,166 +116,226 @@ export default {
 </script>
 
 <style scoped>
-/* Google Font Import (Ideally place this in index.html) */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+/* Import Poppins for a modern, friendly, yet premium feel */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* --- Brand Variables --- */
+:root {
+  --brand-primary: #da8a21; /* Golden Orange */
+  --brand-secondary: #fff7e9; /* Creamy Beige */
+  --brand-text-dark: #4a3b32; /* Deep Espresso Brown */
+  --brand-text-light: #8c7b70; /* Warm Gray */
+  --brand-hover: rgba(218, 138, 33, 0.12); /* Soft Orange Overlay */
+  --white: #ffffff;
+}
 
 /* --- Layout & Base --- */
 .sidebar {
   width: 280px;
-  background-color: #1e1e2f; /* Deep Dark Blue/Gray */
-  color: #a2a5b9;
-  font-family: "Inter", sans-serif;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.2);
-  transition: all 0.3s ease;
+  background-color: #fff7e9; /* Creamy Beige Background */
+  color: #4a3b32;
+  font-family: "Poppins", sans-serif;
+  border-right: 1px solid rgba(218, 138, 33, 0.15); /* Subtle Orange Border */
+  box-shadow: 4px 0 30px rgba(74, 59, 50, 0.05); /* Warm, soft shadow */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
 }
 
 /* --- Brand Header --- */
 .brand-link {
-  padding-left: 0.5rem;
+  padding-left: 0.2rem;
+  transition: transform 0.2s ease;
+}
+
+.brand-link:hover {
+  transform: translateY(-1px);
 }
 
 .logo-container {
-  width: 40px;
-  height: 40px;
+  width: 45px;
+  height: 45px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.1);
+  background: #ffffff;
   border-radius: 12px;
-  backdrop-filter: blur(4px);
+  box-shadow: 0 4px 10px rgba(218, 138, 33, 0.15);
 }
 
 .logo-img {
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
 }
 
 .brand-title {
-  font-size: 1.25rem;
+  font-size: 1.4rem;
   font-weight: 700;
+  color: #da8a21; /* Solid brand color */
   letter-spacing: -0.5px;
-  background: linear-gradient(135deg, #ff7622 0%, #ff7622 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* --- Divider --- */
-.sidebar-divider {
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.01),
-    rgba(255, 255, 255, 0.1),
-    rgba(255, 255, 255, 0.01)
-  );
 }
 
 /* --- Navigation Links --- */
 .custom-link {
   display: flex;
   align-items: center;
-  padding: 0.8rem 1rem;
-  color: #8f95b2;
+  padding: 0.85rem 1rem;
+  color: #8c7b70; /* Warm Gray */
   font-weight: 500;
   font-size: 0.95rem;
-  border-radius: 12px;
+  border-radius: 14px;
   transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  margin-bottom: 0.4rem;
   position: relative;
-  overflow: hidden;
-  margin-bottom: 0.5rem;
 }
 
 /* Icons */
 .icon {
-  font-size: 1.2rem;
-  margin-right: 12px;
+  font-size: 1.25rem;
+  margin-right: 14px;
+  color: #da8a21; /* Brand color icons by default */
   transition: transform 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 24px;
+  opacity: 0.8;
 }
 
 /* Hover State */
 .custom-link:hover {
-  color: #ffffff;
-  background-color: #151521;
-  transform: translateX(4px); /* Subtle slide right */
+  color: #4a3b32; /* Darker brown on hover */
+  background-color: rgba(218, 138, 33, 0.1); /* Soft orange tint */
+  transform: translateX(4px);
 }
 
 .custom-link:hover .icon {
-  color: #00f2fe; /* Cyan highlight */
   transform: scale(1.1);
+  opacity: 1;
 }
 
-/* Active State (Router Link Exact Active) */
+/* Active State */
 .nav-link.active-link,
 .router-link-active,
 .router-link-exact-active {
-  background: linear-gradient(135deg, #ff7622 0%, #ff7622 100%);
+  background: linear-gradient(
+    135deg,
+    #da8a21 0%,
+    #f0a541 100%
+  ); /* Golden Gradient */
   color: #ffffff !important;
-  box-shadow: 0 4px 15px rgba(76, 142, 248, 0.4); /* Blue Glow */
+  box-shadow: 0 8px 20px rgba(218, 138, 33, 0.3); /* Orange Glow */
   font-weight: 600;
 }
 
 .nav-link.active-link .icon,
 .router-link-active .icon {
-  color: #fff;
+  color: #ffffff;
+  opacity: 1;
 }
 
-/* --- Badges & Extras --- */
+/* --- Badges --- */
 .badge {
-  font-size: 0.75rem;
-  padding: 0.35em 0.65em;
-  box-shadow: 0 2px 5px rgba(220, 53, 69, 0.4);
+  font-size: 0.7rem;
+  background-color: #e74c3c !important; /* Tomato red for notifications */
+  box-shadow: 0 2px 6px rgba(231, 76, 60, 0.3);
+}
+
+/* --- User Profile Section --- */
+.user-profile {
+  margin-top: auto;
+  border-top: 1px solid rgba(74, 59, 50, 0.08);
+  padding-top: 1rem;
+}
+
+.profile-card {
+  border-radius: 14px;
+  transition: background 0.3s ease;
+  cursor: pointer;
+}
+
+.profile-card:hover {
+  background-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
 }
 
 .profile-pic {
-  width: 36px;
-  height: 36px;
-  background-color: #3b82f6;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #4a3b32 0%, #6d584b 100%);
   border-radius: 50%;
-}
-.text-xs {
-  font-size: 0.75rem;
-}
-.text-sm {
-  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
 }
 
-/* --- Responsive Adjustments --- */
-@media (max-width: 768px) {
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4a3b32;
+  line-height: 1.2;
+}
+
+.user-role {
+  font-size: 0.75rem;
+  color: #8c7b70;
+}
+
+.options-icon {
+  font-size: 1.2rem;
+  opacity: 0.5;
+}
+
+/* --- Scroll Area --- */
+
+/* --- Responsive Adjustments (Tablet/Mobile) --- */
+@media (max-width: 992px) {
   .sidebar {
-    width: 80px; /* Collapse on tablets */
-    padding: 1rem !important;
+    width: 88px;
+    padding: 1.5rem 1rem !important;
   }
+
   .brand-title,
   .link-text,
-  .user-profile span {
+  .profile-info,
+  .options-icon,
+  .badge {
     display: none;
   }
-  .sidebar-divider {
-    margin: 1rem 0;
-  }
+
   .logo-container {
     margin-right: 0;
+    width: 50px;
+    height: 50px;
   }
+
   .brand-link {
     justify-content: center;
     padding: 0;
   }
+
+  .sidebar-divider {
+    margin: 1.5rem 0;
+  }
+
   .custom-link {
     justify-content: center;
-    padding: 12px 0;
+    padding: 14px 0;
   }
+
   .icon {
     margin-right: 0;
-    font-size: 1.4rem;
+    font-size: 1.5rem;
   }
-  .badge {
-    display: none;
+
+  .user-profile {
+    display: flex;
+    justify-content: center;
+    border-top: none;
   }
 }
 </style>
